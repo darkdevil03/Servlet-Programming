@@ -3,14 +3,16 @@
  "http://java.sun.com/dtd/web-app_2_3.dtd" >
 
 <web-app>
+
   <display-name>Archetype Created Web Application</display-name>
 
   <servlet>
-    <servlet-name>add</servlet-name>
+    <servlet-name>addition</servlet-name>
     <servlet-class>com.dynamicPage.AddServlet</servlet-class>
   </servlet>
   <servlet-mapping>
-    <servlet-name>add</servlet-name>
+    <servlet-name>addition</servlet-name>
     <url-pattern>/add1</url-pattern>
   </servlet-mapping>
+
 </web-app>
