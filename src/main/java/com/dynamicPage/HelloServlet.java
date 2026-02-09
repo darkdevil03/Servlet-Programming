@@ -13,28 +13,25 @@ import java.rmi.ServerError;
 @WebServlet("/helloPage")
 public class HelloServlet extends HttpServlet {
 
-    private static final long serialVersionUID = 1L;
-    public HelloServlet() {
 
-    }
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+            throws IOException {
 
-
-        response.setContentType("text/html");
+        response.setContentType("text/html;charset=UTF-8");
 
         PrintWriter out = response.getWriter();
+
         out.println("<!DOCTYPE html>");
         out.println("<html>");
         out.println("<head>");
         out.println("<title>Hello World!</title>");
         out.println("</head>");
         out.println("<body>");
-        out.println("<h1>Hello Guys, Welcome to servlet page</h1>");
+        out.println("<h1>Hey, Welcome to Servlet Programming Page</h1>");
         out.println("</body>");
         out.println("</html>");
-        out.close();
 
+        out.close();
 
     }
 }
