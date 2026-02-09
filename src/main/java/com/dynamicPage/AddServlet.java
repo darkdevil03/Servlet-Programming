@@ -8,7 +8,6 @@ import java.io.PrintWriter;
 
 public class AddServlet extends HelloServlet{
 
-
 public void service(HttpServletRequest req, HttpServletResponse res)
         throws ServletException, IOException {
     int i=Integer.parseInt(req.getParameter("num1"));
