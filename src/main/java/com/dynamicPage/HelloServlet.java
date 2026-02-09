@@ -22,7 +22,6 @@ public class HelloServlet extends HttpServlet {
             throws ServletException, IOException {
 
         response.setContentType("text/html");
-
         PrintWriter out = response.getWriter();
         out.println("<!DOCTYPE html>");
         out.println("<html>");
