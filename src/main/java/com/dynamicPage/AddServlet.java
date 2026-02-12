@@ -2,11 +2,13 @@ package com.dynamicPage;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
+import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.net.HttpCookie;
 
 public class AddServlet extends HelloServlet{
 
@@ -17,9 +19,9 @@ public class AddServlet extends HelloServlet{
         int j=Integer.parseInt(req.getParameter("num2"));
         int k=i+j;
 
-        // 4. Session Management using Session
-        HttpSession session=req.getSession();
-        session.setAttribute("sum",k);
+        // 5. Cookie for data sharing between servlet
+        Cookie cookie=new Cookie("sum",k+"");
+        res.addCookie(cookie);
 
         res.sendRedirect("sumSquare");
 
@@ -37,6 +39,12 @@ public class AddServlet extends HelloServlet{
         // 3. Send Redirect of URL writing of get type only,
         // Not for post method HTTP Status 405 – Method Not Allowed
         res.sendRedirect("sumSquare?k="+k);  // URL Rewriting
+
+        // 4. Session Management using Session
+        HttpSession session=req.getSession();
+        session.setAttribute("sum",k);
+
+        res.sendRedirect("sumSquare");
 
          */
 

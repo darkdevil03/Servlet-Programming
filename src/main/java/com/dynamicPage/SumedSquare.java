@@ -1,10 +1,7 @@
 package com.dynamicPage;
 
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import javax.servlet.http.*;
 import java.io.IOException;
 import java.io.PrintWriter;
 
@@ -14,10 +11,16 @@ public class SumedSquare extends HttpServlet {
     public void doGet(HttpServletRequest request, HttpServletResponse response)
         throws  IOException {
 
-        // 4. Session sum attribute getting through session
-        HttpSession session=request.getSession();
+        // 5. sum attribute getting through cookie
+        int sq = 0;
+        Cookie[] cookies = request.getCookies();
 
-        int sq= (int) (session.getAttribute("sum"));
+        for (Cookie cookie : cookies) {
+            if (cookie.getName().equals("sum")) {
+                sq = Integer.parseInt(cookie.getValue());
+            }
+        }
+
         sq*=sq;
         PrintWriter out = response.getWriter();
         out.println("Sum Square = "+sq);
@@ -36,6 +39,14 @@ public class SumedSquare extends HttpServlet {
         k*=k;
         PrintWriter out = response.getWriter();
         out.println("Sum Square = "+k);
+
+        // 4. Session sum attribute getting through session
+        HttpSession session=request.getSession();
+
+        int sq= (int) (session.getAttribute("sum"));
+        sq*=sq;
+        PrintWriter out = response.getWriter();
+        out.println("Sum Square = "+sq);
 
          */
     }
