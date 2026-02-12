@@ -17,6 +17,7 @@ public class HelloServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
 
+        // Responsing the result in HTML format
         response.setContentType("text/html;charset=UTF-8");
 
         PrintWriter out = response.getWriter();
@@ -32,6 +33,5 @@ public class HelloServlet extends HttpServlet {
         out.println("</html>");
 
         out.close();
-
     }
 }
