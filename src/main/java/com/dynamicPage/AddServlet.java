@@ -4,6 +4,7 @@ import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.io.PrintWriter;
 
@@ -16,9 +17,11 @@ public class AddServlet extends HelloServlet{
         int j=Integer.parseInt(req.getParameter("num2"));
         int k=i+j;
 
-        // 3. Send Redirect of URL writing of Session Management of get type only,
-        // Not for post method HTTP Status 405 – Method Not Allowed
-        res.sendRedirect("sumSquare?k="+k);  // URL Rewriting
+        // 4. Session Management using Session
+        HttpSession session=req.getSession();
+        session.setAttribute("sum",k);
+
+        res.sendRedirect("sumSquare");
 
         /*
         // 1. The below print will not processed at page output before or afeter connecting
@@ -31,6 +34,9 @@ public class AddServlet extends HelloServlet{
         RequestDispatcher rd = req.getRequestDispatcher("sumSquare");
         rd.forward(req,res);
 
+        // 3. Send Redirect of URL writing of get type only,
+        // Not for post method HTTP Status 405 – Method Not Allowed
+        res.sendRedirect("sumSquare?k="+k);  // URL Rewriting
 
          */
 
